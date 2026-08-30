@@ -17,4 +17,3 @@ services:
 databases:
   - name: edustudio-db
     databaseName: edustudio
-    user: postgres
