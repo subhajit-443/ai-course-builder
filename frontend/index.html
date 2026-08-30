@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Course Creator & Studio</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Google Identity Services SDK -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/frontend/styles.css" />
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app" class="app-layout">
+    
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">EduStudio AI</span>
+          <span class="brand-badge">PRO</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="wizard">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Course Wizard
+        </button>
+        <button class="nav-btn" data-tab="editor">
+          <i class="fa-solid fa-pen-to-square"></i> Studio Editor
+        </button>
+        <button class="nav-btn" data-tab="quizzes">
+          <i class="fa-solid fa-clipboard-question"></i> Knowledge Checks
+        </button>
+        <button class="nav-btn" data-tab="export">
+          <i class="fa-solid fa-file-export"></i> Export & Share
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="nav-actions">
+        <!-- Theme Switcher -->
+        <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- User Profile / Auth Button -->
+        <div id="userSection">
+          <button id="openAuthModalBtn" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+          <div id="userProfile" class="user-profile hidden">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span class="user-email" id="userEmail">user@example.com</span>
+            <button id="logoutBtn" class="icon-btn danger" title="Sign Out">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Area -->
+    <main class="main-content">
+      
+      <!-- Notification Toast Container -->
+      <div id="toastContainer" class="toast-container"></div>
+
+      <!-- ================= TAB 1: COURSE WIZARD ================= -->
+      <section id="tabWizard" class="tab-pane active">
+        <div class="hero-header">
+          <div class="hero-pill"><i class="fa-solid fa-bolt"></i> Bloom's Taxonomy AI Engine</div>
+          <h1>Architect World-Class Courses in Seconds</h1>
+          <p>Generate comprehensive, structured syllabi with cognitive progression from foundational concepts to practical execution.</p>
+        </div>
+
+        <div class="wizard-grid">
+          <!-- Wizard Form Card -->
+          <div class="card glass-card wizard-card">
+            <form id="wizardForm">
+              <div class="form-group">
+                <label for="topicInput"><i class="fa-solid fa-book"></i> Course Topic</label>
+                <input type="text" id="topicInput" placeholder="e.g. FastAPI & Microservices Architecture" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="difficultySelect"><i class="fa-solid fa-signal"></i> Difficulty Level</label>
+                  <select id="difficultySelect">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="audienceInput"><i class="fa-solid fa-users"></i> Target Audience</label>
+                  <input type="text" id="audienceInput" placeholder="e.g. Backend Developers" value="Software Engineers" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="numModules"><i class="fa-solid fa-cubes"></i> Number of Modules</label>
+                  <input type="number" id="numModules" min="1" max="8" value="3" />
+                </div>
+
+                <div class="form-group">
+                  <label for="lessonsPerModule"><i class="fa-solid fa-list-check"></i> Lessons per Module</label>
+                  <input type="number" id="lessonsPerModule" min="1" max="5" value="3" />
+                </div>
+              </div>
+
+              <div class="taxonomy-tags">
+                <span class="tag-title">Bloom's Verbs Integrated:</span>
+                <span class="verb-tag remember">Remember</span>
+                <span class="verb-tag understand">Understand</span>
+                <span class="verb-tag apply">Apply</span>
+                <span class="verb-tag analyze">Analyze</span>
+                <span class="verb-tag evaluate">Evaluate</span>
+                <span class="verb-tag create">Create</span>
+              </div>
+
+              <button type="submit" id="generateOutlineBtn" class="btn btn-gradient btn-block btn-lg">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Course Syllabus
+              </button>
+            </form>
+          </div>
+
+          <!-- Wizard Preview / Recent Courses Card -->
+          <div class="card glass-card wizard-preview-card">
+            <h3><i class="fa-solid fa-folder-open"></i> Your Course Library</h3>
+            <p class="subtitle">Select an existing course to open in Studio Editor or generate a new one.</p>
+            <div id="courseLibraryList" class="course-list-skeleton">
+              <div class="empty-state">
+                <i class="fa-solid fa-layer-group"></i>
+                <p>Sign in and generate your first course to populate your studio library.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: STUDIO EDITOR ================= -->
+      <section id="tabEditor" class="tab-pane">
+        <div class="studio-layout">
+          
+          <!-- Left Sidebar: Course Tree -->
+          <aside class="studio-sidebar card glass-card">
+            <div class="sidebar-header">
+              <div class="form-group mb-0">
+                <label for="courseSelect"><i class="fa-solid fa-graduation-cap"></i> Select Course</label>
+                <select id="courseSelect">
+                  <option value="">-- Choose Course --</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="courseTree" class="course-tree">
+              <div class="empty-state">
+                <i class="fa-solid fa-folder-tree"></i>
+                <p>Choose a course to load modules and lessons.</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Workspace: Lesson Content Editor & Preview -->
+          <div class="studio-workspace">
+            
+            <!-- Lesson Header Toolbar -->
+            <div class="card glass-card studio-header-card">
+              <div class="lesson-meta">
+                <span class="badge" id="lessonOrderBadge">Lesson --.--</span>
+                <h2 id="lessonTitleDisplay">Select a Lesson from the Sidebar</h2>
+                <p id="lessonObjectiveDisplay" class="text-muted">Choose a lesson on the left to start editing or generating content.</p>
+              </div>
+
+              <div class="header-actions">
+                <button id="generateLessonBtn" class="btn btn-accent" disabled>
+                  <i class="fa-solid fa-bolt"></i> ⚡ Generate AI Content
+                </button>
+                <button id="saveLessonBtn" class="btn btn-success" disabled>
+                  <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                </button>
+              </div>
+            </div>
+
+            <!-- AI Refinement Engine Bar -->
+            <div class="card glass-card ai-toolbar-card">
+              <div class="ai-toolbar-header">
+                <span><i class="fa-solid fa-sparkles"></i> <strong>Inline AI Refinement Engine</strong></span>
+              </div>
+              <div class="ai-toolbar-controls">
+                <div class="preset-pills">
+                  <button class="pill-btn" data-action="Simplify Tone">
+                    <i class="fa-solid fa-feather"></i> Simplify Tone
+                  </button>
+                  <button class="pill-btn" data-action="Add Code Examples">
+                    <i class="fa-solid fa-code"></i> Add Code Examples
+                  </button>
+                  <button class="pill-btn" data-action="Expand Details">
+                    <i class="fa-solid fa-maximize"></i> Expand Details
+                  </button>
+                </div>
+                
+                <div class="custom-refine-input">
+                  <input type="text" id="customRefinePrompt" placeholder="Enter custom AI prompt (e.g. Add real-world analogies)..." />
+                  <button id="applyRefinementBtn" class="btn btn-secondary btn-sm" disabled>
+                    <i class="fa-solid fa-paper-plane"></i> Refine
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Split View: Editor & Preview -->
+            <div class="editor-grid">
+              
+              <!-- Raw Markdown Input -->
+              <div class="card glass-card editor-card">
+                <div class="pane-header">
+                  <span><i class="fa-solid fa-code"></i> Markdown Source</span>
+                  <span class="word-count" id="wordCount">0 words</span>
+                </div>
+                <textarea id="markdownInput" placeholder="Lesson content will appear here after AI generation or manual typing..."></textarea>
+              </div>
+
+              <!-- Live Formatted Preview -->
+              <div class="card glass-card preview-card">
+                <div class="pane-header">
+                  <span><i class="fa-solid fa-eye"></i> Live Rendered Preview</span>
+                  <span class="badge badge-subtle">HTML Output</span>
+                </div>
+                <div id="markdownPreview" class="markdown-body">
+                  <div class="empty-state">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <p>Live preview will render markdown in real time.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: KNOWLEDGE CHECKS ================= -->
+      <section id="tabQuizzes" class="tab-pane">
+        <div class="quiz-container">
+          <div class="card glass-card quiz-header-card">
+            <div class="quiz-controls-row">
+              <div class="form-group flex-1">
+                <label for="quizCourseSelect"><i class="fa-solid fa-graduation-cap"></i> Select Course</label>
+                <select id="quizCourseSelect">
+                  <option value="">-- Choose Course --</option>
+                </select>
+              </div>
+
+              <div class="form-group flex-1">
+                <label for="quizModuleSelect"><i class="fa-solid fa-cubes"></i> Select Module</label>
+                <select id="quizModuleSelect" disabled>
+                  <option value="">-- Choose Module --</option>
+                </select>
+              </div>
+
+              <div class="form-group align-end">
+                <button id="generateQuizBtn" class="btn btn-gradient" disabled>
+                  <i class="fa-solid fa-dice"></i> 🎲 Generate Module Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Questions Card Grid -->
+          <div id="quizWorkspace" class="quiz-workspace">
+            <div class="card glass-card empty-quiz-card">
+              <i class="fa-solid fa-square-check"></i>
+              <h3>Interactive Knowledge Checks</h3>
+              <p>Select a course module above to take or generate AI multiple-choice assessments.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: EXPORT & SHARE ================= -->
+      <section id="tabExport" class="tab-pane">
+        <div class="export-container">
+          <div class="card glass-card export-header-card">
+            <div class="export-controls">
+              <div class="form-group flex-1">
+                <label for="exportCourseSelect"><i class="fa-solid fa-file-arrow-down"></i> Select Course to Export</label>
+                <select id="exportCourseSelect">
+                  <option value="">-- Select Course --</option>
+                </select>
+              </div>
+              <button id="downloadMdBtn" class="btn btn-success btn-lg" disabled>
+                <i class="fa-solid fa-download"></i> Download Markdown (.md)
+              </button>
+              <button id="copyMdBtn" class="btn btn-secondary btn-lg" disabled>
+                <i class="fa-solid fa-copy"></i> Copy to Clipboard
+              </button>
+            </div>
+          </div>
+
+          <div class="card glass-card export-preview-card">
+            <div class="pane-header">
+              <span><i class="fa-solid fa-file-contract"></i> Compiled Course Document</span>
+            </div>
+            <pre id="exportRawContent" class="export-code-block">Select a course to compile full syllabus, lesson notes, and quizzes into markdown...</pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= AUTH MODAL ================= -->
+  <div id="authModal" class="modal-overlay hidden">
+    <div class="modal-card card glass-card">
+      <button id="closeAuthModalBtn" class="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" data-auth="login">Sign In</button>
+        <button class="modal-tab-btn" data-auth="signup">Create Account</button>
+      </div>
+
+      <!-- Google Sign-In Quick Action -->
+      <div class="google-auth-box">
+        <button id="googleSignInBtn" type="button" class="btn btn-google btn-block">
+          <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Sign in with Google (@gmail.com)</span>
+        </button>
+      </div>
+
+      <div class="auth-divider">
+        <span>OR EMAIL</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Enter your @gmail.com credentials to access your courses.</p>
+        <div class="form-group">
+          <label for="loginEmail">Gmail Address</label>
+          <input type="email" id="loginEmail" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="auth-form hidden">
+        <h2>Create Your Account</h2>
+        <p class="subtitle">Join EduStudio AI with your @gmail.com email.</p>
+        <div class="form-group">
+          <label for="signupEmail">Gmail Address</label>
+          <input type="email" id="signupEmail" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" placeholder="Minimum 6 characters" required />
+        </div>
+        <button type="submit" class="btn btn-gradient btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App Logic -->
+  <script src="/frontend/app.js"></script>
+</body>
+</html>
